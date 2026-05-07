@@ -60,9 +60,13 @@
     border-left: 5px solid transparent;
 }
 .home .home-workspace .home-menus ul li:hover{
-    border-left: 5px solid var(--background);
+    border-left: 5px solid #a78bfa;
     cursor: pointer;
-    background: var(--primary-color);
+    background: rgba(108, 71, 255, 0.35);
+}
+.home .home-workspace .home-menus ul li.active{
+    border-left: 5px solid #a78bfa;
+    background: rgba(108, 71, 255, 0.45);
 }
 .home .home-workspace .home-menus ul li img{
     height: 20px;
@@ -70,4 +74,6 @@
 }
 .home .home-workspace .home-content{
     background: var(--background-secondary);
+    overflow: hidden;
+    height: 100%;
 }

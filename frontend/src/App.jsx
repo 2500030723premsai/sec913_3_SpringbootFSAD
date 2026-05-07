@@ -13,6 +13,7 @@ const App = () => {
         fullname: "",
         phone: "",
         email: "",
+        role: "1",
         password: "",
         retypepassword: ""
     });
@@ -38,6 +39,7 @@ const App = () => {
             fullname: "",
             phone: "",
             email: "",
+            role: "1",
             password: "",
             retypepassword: ""
         });
@@ -58,6 +60,7 @@ const App = () => {
         if(signupData.fullname === "") errors.fullname = true;
         if(signupData.phone === "") errors.phone = true;
         if(signupData.email === "") errors.email = true;
+        if(signupData.role === "") errors.role = true;
         if(signupData.password === "") errors.password = true;
         if(signupData.retypepassword === "" || signupData.password !== signupData.retypepassword) errors.retypepassword = true;
         setErrorData(errors);
@@ -79,7 +82,7 @@ const App = () => {
             return;
 
         setIsProgress(true);
-        callApi("POST", apibaseurl + "/authservice/signin", signinData, null, signinResponseHandler);
+        callApi("POST", apibaseurl + "/user/signin", signinData, null, signinResponseHandler);
     }
 
     function signup(){
@@ -89,7 +92,7 @@ const App = () => {
             return;
 
         setIsProgress(true);
-        callApi("POST", apibaseurl + "/authservice/signup", signupData, null, signupResponseHandler);
+        callApi("POST", apibaseurl + "/user/signup", signupData, null, signupResponseHandler);
     }
 
     function signinResponseHandler(res){
@@ -109,6 +112,7 @@ const App = () => {
             fullname: "",
             phone: "",
             email: "",
+            role: "1",
             password: "",
             retypepassword: ""
         });
@@ -156,6 +160,15 @@ const App = () => {
                             <img src={imgurl + "email.png"} />
                             <input type='text' className={errorData.email ? 'error' : ''} placeholder='Enter email id' autoComplete='off' name='email' value={signupData.email} onChange={(e)=>handleSignupInput(e)} />
                         </div>
+                        <label>Role*</label>
+                        <div className='input-group'>
+                            <img src={imgurl + "user.png"} />
+                            <select className={errorData.role ? 'error' : ''} name='role' value={signupData.role} onChange={(e)=>handleSignupInput(e)}>
+                                <option value="1">User</option>
+                                <option value="2">Admin</option>
+                                <option value="3">Manager</option>
+                            </select>
+                        </div>
                         <label>Password*</label>
                         <div className='input-group'>
                             <img src={imgurl + "padlock.png"} />
@@ -171,7 +184,7 @@ const App = () => {
                         </>
                     }
                 </div>
-                <div className='container-footer'>Copyright @ 2026. All rights reserved.</div>
+                <div className='container-footer'>Copyright 2500030723 .</div>
             </div>
 
             <ProgressBar isProgress={isProgress}/>

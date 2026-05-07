@@ -70,6 +70,20 @@
     box-sizing: border-box;
     padding-left: 25px;
 }
+.app .container .container-content select{
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 4px;
+    box-sizing: border-box;
+    padding-left: 25px;
+    background: var(--background);
+    cursor: pointer;
+}
+.app .container .container-content select.error {
+    border: 1px solid red;
+    background: var(--error-background);
+}
 .app .container .container-content input.error {
     border: 1px solid red;
     background: var(--error-background);
@@ -90,14 +104,20 @@
 .app .container .container-content button{
     height: 35px;
     border: none;
-    border-radius: 4px;
-    background: var(--primary-green);
+    border-radius: 6px;
+    background: linear-gradient(135deg, #6c47ff 0%, #a78bfa 100%);
     color: var(--background);
     margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 8px rgba(108, 71, 255, 0.28);
+    transition: opacity 0.2s, box-shadow 0.2s;
 }
 .app .container .container-content button:hover{
     cursor: pointer;
-    opacity: 0.9;
+    opacity: 0.88;
+    box-shadow: 0 4px 14px rgba(108, 71, 255, 0.40);
 }
 .app .container .container-footer{
     width: 100%;

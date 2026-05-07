@@ -33,7 +33,7 @@ public class UsersService {
 			}
 			else
 			{
-				U.setRole(1L);		//Setting default role to the new user
+				U.setRole(U.getRole() != null ? U.getRole() : 1L);  //Use selected role, default to 1 if not set
 				U.setStatus(1);		//Make the status of the user as active
 				
 				UR.save(U);			//Insert into the database table (users)
