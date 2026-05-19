@@ -3,10 +3,16 @@ import './Home.css';
 import { apibaseurl, callApi, imgurl } from '../lib';
 import ProgressBar from './ProgressBar';
 import Roles from './Roles';
+import UserManager from './UserManager';
+import TaskManager from './TaskManager';
+import MyTask from './MyTask';
 
 // Map menu names (lowercase) to their page components
 const PAGE_MAP = {
     roles: Roles,
+    'user manager': UserManager,
+    'task manager': TaskManager,
+    'my task': MyTask,
 };
 
 const Home = () => {
@@ -27,11 +33,13 @@ const Home = () => {
         }
     }, []);
 
+    const HIDDEN_MENUS = ['payment manager', 'teaching'];
+
     function loadUinfo(res) {
         setIsProgress(false);
         if (res.code !== 200) return;
         setFullname(res.fullname);
-        setMenuList(res.menulist);
+        setMenuList(res.menulist.filter(m => !HIDDEN_MENUS.includes(m.menu.toLowerCase())));
     }
 
     function logout() {
@@ -80,7 +88,7 @@ const Home = () => {
                     {renderContent()}
                 </div>
             </div>
-            <div className="home-footer">Copyright @ 2026. All rights reserved.</div>
+            <div className="home-footer">@2500030723@</div>
 
             <ProgressBar isProgress={isProgress} />
         </div>

@@ -22,4 +22,9 @@ public interface RolesmappingRepository extends JpaRepository<Rolesmapping, Role
     @Transactional
     @Query("delete from Rolesmapping RM where RM.role=:role")
     public void deleteByRole(@Param("role") Long role);
+
+    @Modifying
+    @Transactional
+    @Query("delete from Rolesmapping RM where RM.mid=:mid")
+    public void deleteByMid(@Param("mid") Long mid);
 }

@@ -8,7 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import mth.models.Menus;
+import mth.models.Roles;
 import mth.models.Users;
+import mth.repository.RolesRepository;
 import mth.repository.UsersRepository;
 
 @Service
@@ -17,6 +19,9 @@ public class UsersService {
 	@Autowired
 	UsersRepository UR;
 	
+	@Autowired
+	RolesRepository RR;
+
 	@Autowired
 	JwtService JWT;
 		
@@ -73,6 +78,43 @@ public class UsersService {
 		return response;
 	}
 	
+	public Object getAllUsers(String token)
+	{
+		Map<String, Object> response = new HashMap<>();
+		try
+		{
+			JWT.validateJWT(token);
+			List<Users> users = UR.findAll();
+
+			// Build role id -> name map
+			List<Roles> roles = RR.getAllRoles();
+			Map<Long, String> roleMap = new HashMap<>();
+			for (Roles r : roles) roleMap.put(r.getRole(), r.getRolename());
+
+			List<Map<String, Object>> userList = new java.util.ArrayList<>();
+			for (Users u : users) {
+				Map<String, Object> row = new HashMap<>();
+				row.put("id", u.getId());
+				row.put("fullname", u.getFullname());
+				row.put("email", u.getEmail());
+				row.put("phone", u.getPhone());
+				row.put("role", u.getRole());
+				row.put("rolename", roleMap.getOrDefault(u.getRole(), "Role " + u.getRole()));
+				row.put("status", u.getStatus() == 1 ? "Active" : "Inactive");
+				userList.add(row);
+			}
+
+			response.put("code", 200);
+			response.put("users", userList);
+			response.put("count", (long) userList.size());
+		}catch(Exception e)
+		{
+			response.put("code", 500);
+			response.put("message", e.getMessage());
+		}
+		return response;
+	}
+
 	public Object uinfo(String token)
 	{
 		Map<String, Object> response = new HashMap<>();

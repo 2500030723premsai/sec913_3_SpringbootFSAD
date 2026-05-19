@@ -1,0 +1,244 @@
+/* ── User Manager Page ──────────────────────────────────────────────────────── */
+.um-page {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: var(--bg-base);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+.um-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.um-header-left { display: flex; flex-direction: column; gap: 3px; }
+
+.um-header-sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.um-header-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-heading);
+    letter-spacing: -0.3px;
+}
+
+/* ── Stat Cards ─────────────────────────────────────────────────────────────── */
+.um-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.um-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 84px;
+    padding: 10px 20px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    cursor: default;
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.um-stat-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 0 2px var(--accent-glow), var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.um-stat-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-heading);
+    line-height: 1;
+}
+
+.um-stat-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+    white-space: nowrap;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+.um-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.um-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 0 1px rgba(99,102,241,0.12), var(--shadow-md);
+}
+
+/* ── Toolbar ────────────────────────────────────────────────────────────────── */
+.um-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.um-search {
+    flex: 1;
+    min-width: 200px;
+    max-width: 360px;
+    height: 40px;
+    padding: 0 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.um-search:hover { border-color: var(--border-hover); }
+
+.um-search:focus {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+    background: var(--bg-elevated);
+}
+
+.um-search::placeholder { color: var(--text-muted); font-size: 12.5px; }
+
+/* ── Button ─────────────────────────────────────────────────────────────────── */
+.um-btn {
+    height: 40px;
+    padding: 0 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: box-shadow var(--transition), transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.um-btn:hover { transform: translateY(-1px); }
+.um-btn:active { transform: scale(0.96); }
+
+.um-btn-outline {
+    background: transparent;
+    color: #a5b4fc;
+    border: 1.5px solid rgba(99,102,241,0.45);
+}
+
+.um-btn-outline:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────────── */
+.um-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.um-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.um-table thead tr {
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+}
+
+.um-table thead th {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.um-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition), box-shadow var(--transition);
+}
+
+.um-table tbody tr:last-child { border-bottom: none; }
+
+.um-table tbody tr:hover {
+    background: var(--bg-hover);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.um-table tbody td {
+    padding: 12px 16px;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.um-td-idx { color: var(--text-muted); font-size: 12px; width: 40px; }
+.um-td-name { font-weight: 600; }
+
+/* ── Role Badges ────────────────────────────────────────────────────────────── */
+.um-role-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.um-role-badge.role-1 { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+.um-role-badge.role-2 { background: rgba(236,72,153,0.18); color: #f9a8d4; border: 1px solid rgba(236,72,153,0.3); }
+.um-role-badge.role-3 { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+
+/* ── Status Badges ──────────────────────────────────────────────────────────── */
+.um-status-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.um-status-badge.active   { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+.um-status-badge.inactive { background: rgba(239,68,68,0.18);  color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+
+/* ── Empty State ────────────────────────────────────────────────────────────── */
+.um-empty-cell {
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 32px 0 !important;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────────── */
+.um-footer {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: right;
+}

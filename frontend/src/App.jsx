@@ -13,7 +13,7 @@ const App = () => {
         fullname: "",
         phone: "",
         email: "",
-        role: "1",
+        role: "",
         password: "",
         retypepassword: ""
     });
@@ -39,7 +39,7 @@ const App = () => {
             fullname: "",
             phone: "",
             email: "",
-            role: "1",
+            role: "",
             password: "",
             retypepassword: ""
         });
@@ -112,7 +112,7 @@ const App = () => {
             fullname: "",
             phone: "",
             email: "",
-            role: "1",
+            role: "",
             password: "",
             retypepassword: ""
         });
@@ -164,8 +164,9 @@ const App = () => {
                         <div className='input-group'>
                             <img src={imgurl + "user.png"} />
                             <select className={errorData.role ? 'error' : ''} name='role' value={signupData.role} onChange={(e)=>handleSignupInput(e)}>
-                                <option value="1">User</option>
-                                <option value="2">Admin</option>
+                                <option value="" disabled>Select role</option>
+                                <option value="1">admin</option>
+                                <option value="2">User</option>
                                 <option value="3">Manager</option>
                             </select>
                         </div>

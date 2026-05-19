@@ -36,6 +36,12 @@ public class UsersController {
 	{
 	   return US.uinfo(token);
 	}
+
+	@GetMapping("/all")
+	public Object getAllUsers(@RequestHeader("Token") String token)
+	{
+	   return US.getAllUsers(token);
+	}
 }
 	
 	
